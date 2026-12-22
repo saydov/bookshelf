@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Книжная полка</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <h1>Книжная полка</h1>
+    <p>Что хочу прочитать, что читаю сейчас и что уже прочитал. Список хранится только в этом браузере.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="search-title">
+      <h2 id="search-title">Найти книгу</h2>
+      <form id="search-form" role="search">
+        <label for="search-query">Название, автор или ISBN</label>
+        <div class="row">
+          <input id="search-query" name="query" type="search" autocomplete="off">
+          <button type="submit">Найти</button>
+        </div>
+      </form>
+      <p id="search-status" class="status" role="status"></p>
+      <ul id="search-results" class="results" aria-label="Результаты поиска"></ul>
+
+      <details id="manual" class="manual">
+        <summary>Добавить вручную</summary>
+        <form id="add-form" novalidate>
+          <div class="field">
+            <label for="book-title">Название</label>
+            <input id="book-title" name="title" autocomplete="off" aria-describedby="book-title-error">
+            <p id="book-title-error" class="field-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="book-author">Автор <span class="hint">(необязательно)</span></label>
+            <input id="book-author" name="author" autocomplete="off" aria-describedby="book-author-error">
+            <p id="book-author-error" class="field-error" hidden></p>
+          </div>
+          <div class="field-pair">
+            <div class="field">
+              <label for="book-year">Год <span class="hint">(необяз.)</span></label>
+              <input id="book-year" name="year" inputmode="numeric" autocomplete="off" aria-describedby="book-year-error">
+              <p id="book-year-error" class="field-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="book-pages">Страниц <span class="hint">(необяз.)</span></label>
+              <input id="book-pages" name="pages" inputmode="numeric" autocomplete="off" aria-describedby="book-pages-error">
+              <p id="book-pages-error" class="field-error" hidden></p>
+            </div>
+          </div>
+          <button type="submit">Добавить на полку</button>
+        </form>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="shelf-title">
+      <h2 id="shelf-title" tabindex="-1">Моя полка</h2>
+      <p id="shelf-stats" class="stats"></p>
+      <div id="shelf-filters" class="filters" role="group" aria-label="Показать книги со статусом"></div>
+      <p id="shelf-status" class="status" role="status"></p>
+      <ul id="shelf-list" class="shelf"></ul>
+      <p id="shelf-empty" class="empty" hidden></p>
+    </section>
+  </main>
+
+  <template id="book-template">
+    <li class="book">
+      <div class="book-info">
+        <h3 class="book-title"></h3>
+        <p class="book-meta"></p>
+      </div>
+      <div class="book-actions">
+        <select data-action="status"></select>
+        <button type="button" class="button-danger" data-action="remove">Удалить</button>
+      </div>
+    </li>
+  </template>
+
+  <template id="result-template">
+    <li class="result">
+      <div class="book-info">
+        <h3 class="book-title"></h3>
+        <p class="book-meta"></p>
+      </div>
+      <button type="button" data-action="add">На полку</button>
+    </li>
+  </template>
+</body>
+</html>
